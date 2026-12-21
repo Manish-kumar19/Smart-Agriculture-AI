@@ -51,7 +51,7 @@ def set_background(image_file):
     )
 
 # Set background image
-set_background("assets\smart_agriculture_ai.jpg"")
+set_background("smart_agriculture_ai.jpg")
 
 
 # ==========================================
