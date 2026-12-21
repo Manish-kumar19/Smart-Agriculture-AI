@@ -19,40 +19,12 @@ st.set_page_config(
     layout="wide"
 )
 # ==========================================
-# LOAD BACKGROUND IMAGE 
+# LOAD IMAGE ON TOP
 # ==========================================
 
-def set_background(image_file):
-    with open(image_file, "rb") as file:
-        encoded = base64.b64encode(file.read()).decode()
-
-    st.markdown(
-        f"""
-        <style>
-        .stApp {{
-            background-image: linear-gradient(
-                rgba(255,255,255,0.72),
-                rgba(255,255,255,0.72)
-            ), url("data:image/jpg;base64,{encoded}");
-
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-        }}
-
-        h1, h2, h3 {{
-            color: #183D25;
-        }}
-
-        </style>
-        """,
-        unsafe_allow_html=True
-    )
-
-# Set background image
-set_background("smart_agriculture_ai.jpg")
-
+st.image("smart_agriculture_ai.jpg",
+         use_container_width=True
+        )
 
 # ==========================================
 # LOAD TRAINED MODELS
