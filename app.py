@@ -5,6 +5,7 @@ import numpy as np
 import tensorflow as tf
 import joblib
 import json
+import base64
 
 from PIL import Image
 
@@ -17,6 +18,41 @@ st.set_page_config(
     page_icon="🌱",
     layout="wide"
 )
+# ==========================================
+# LOAD BACKGROUND IMAGE 
+# ==========================================
+
+def set_background(image_file):
+    with open(image_file, "rb") as file:
+        encoded = base64.b64encode(file.read()).decode()
+
+    st.markdown(
+        f"""
+        <style>
+        .stApp {{
+            background-image: linear-gradient(
+                rgba(255,255,255,0.72),
+                rgba(255,255,255,0.72)
+            ), url("data:image/jpg;base64,{encoded}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }}
+
+        h1, h2, h3 {{
+            color: #183D25;
+        }}
+
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+# Set background image
+set_background("https://chatgpt.com/s/m_6b28d903044c819195ea2978a39c7bde")
+
 
 # ==========================================
 # LOAD TRAINED MODELS
