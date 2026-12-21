@@ -51,7 +51,7 @@ def set_background(image_file):
     )
 
 # Set background image
-set_background("https://chatgpt.com/s/m_6b28d903044c819195ea2978a39c7bde")
+set_background(""C:\Users\pc\Downloads\smart_agriculture_ai.jpg"")
 
 
 # ==========================================
