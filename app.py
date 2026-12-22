@@ -22,8 +22,7 @@ st.set_page_config(
 
 try:
     st.image("smart_agriculture_ai.jpg", use_container_width=True)
-except Exception:
-    pass  # Prevents app crash if banner image path changes on cloud
+
 
 # ==========================================
 # LOAD TRAINED MODELS
