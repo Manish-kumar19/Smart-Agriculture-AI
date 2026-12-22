@@ -207,7 +207,7 @@ elif page == "Potato Disease Detection":
             if st.button("Detect Disease", type="primary"):
                 with st.spinner("Analyzing image..."):
                     if not is_likely_leaf(image):
-                        st.error("❌ Not a Leaf! Please upload a clear image of a potato leaf.")
+                        st.error("❌ Not a Leaf! Please upload potato leaf image.")
                         st.stop()
 
                     disease, confidence, predictions = predict_potato_disease(image)
