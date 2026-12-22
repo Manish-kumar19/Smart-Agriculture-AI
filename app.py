@@ -22,7 +22,8 @@ st.set_page_config(
 
 try:
     st.image("smart_agriculture_ai.jpg", use_container_width=True)
-
+except Exception:
+    pass
 
 # ==========================================
 # LOAD TRAINED MODELS
@@ -61,7 +62,6 @@ def is_likely_leaf(pil_image):
     arr = np.array(small_img, dtype=np.float32)
     r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
 
-    # Healthy green pixels OR diseased yellow/brown leaf pixels
     green_pixels = (g > r * 1.05) & (g > b * 1.05)
     yellow_brown_pixels = (r > b * 1.2) & (g > b * 1.1) & (r < 245)
 
@@ -191,7 +191,6 @@ elif page == "Potato Disease Detection":
     st.header("🥔 Potato Leaf Disease Detection")
     st.write("Upload a clear image of a potato leaf to detect possible disease.")
 
-    # Added webp and jfif support so downloaded leaf images don't fail
     uploaded_file = st.file_uploader(
         "Upload Potato Leaf Image",
         type=["jpg", "jpeg", "png", "webp", "jfif"]
@@ -199,7 +198,6 @@ elif page == "Potato Disease Detection":
 
     if uploaded_file is not None:
         try:
-            # Reset pointer and fix smartphone EXIF rotation
             uploaded_file.seek(0)
             raw_image = Image.open(uploaded_file)
             image = ImageOps.exif_transpose(raw_image).convert("RGB")
@@ -208,15 +206,12 @@ elif page == "Potato Disease Detection":
 
             if st.button("Detect Disease", type="primary"):
                 with st.spinner("Analyzing image..."):
-                    # Step 1: Check for leaf colors first
                     if not is_likely_leaf(image):
                         st.error("❌ Not a Leaf! Please upload a clear image of a potato leaf.")
                         st.stop()
 
-                    # Step 2: Run disease model
                     disease, confidence, predictions = predict_potato_disease(image)
 
-                # Step 3: Reject if model predicts "Not_a_Leaf" class OR confidence is below 80%
                 if disease.lower() == "not_a_leaf" or confidence < 80.0:
                     st.error(
                         f"❌ Not a Leaf (or image is unclear). Confidence: {confidence:.2f}%. "
@@ -224,9 +219,6 @@ elif page == "Potato Disease Detection":
                     )
                     st.stop()
 
-                # ==================================
-                # PREDICTION RESULT
-                # ==================================
                 st.subheader("Prediction Result")
 
                 display_disease = (
@@ -238,9 +230,6 @@ elif page == "Potato Disease Detection":
                 st.success(f"Detected Class: {display_disease}")
                 st.metric("Model Confidence", f"{confidence:.2f}%")
 
-                # ==================================
-                # ALL CLASS PROBABILITIES
-                # ==================================
                 st.subheader("Prediction Probabilities")
 
                 probability_df = pd.DataFrame({
@@ -258,12 +247,33 @@ elif page == "Potato Disease Detection":
 
                 st.bar_chart(probability_df.set_index("Disease"))
 
-                # ==================================
-                # TREATMENT RECOMMENDATIONS
-                # ==================================
                 st.subheader("Recommended Actions")
 
                 if confidence < 85:
                     st.warning(
                         "The prediction is not fully certain. "
                         "Please verify the result before taking action."
+                    )
+                else:
+                    st.info(
+                        "This is an AI-based prediction, "
+                        "not a confirmed plant disease diagnosis."
+                    )
+
+                for treatment in treatments.get(
+                    disease, ["Consult a local agricultural expert."]
+                ):
+                    st.write("✅", treatment)
+
+                st.divider()
+                st.caption(
+                    "Note: Prediction confidence is not the same "
+                    "as verified diagnostic accuracy. Results can "
+                    "be affected by image quality, lighting, "
+                    "background and training data."
+                )
+
+        except Exception as e:
+            st.error(f"Could not load or process this image. Please try another file. (Details: {e})")
+
+# ==========================================
